@@ -3,58 +3,76 @@
 #include "Fractal3D.h"
 
 //--------------------------------------------------------------
-void ofApp::setup() {
-    cam.setUpAxis({0,0,1});
+void ofApp::setup()
+{
+    cam.setUpAxis({0, 0, 1});
     cam.setDistance(200);
-    text.load("Fonts/fractalFont.otf",40);
-    dataText.load("Fonts/fractalFont.otf",15);
+    text.load("Fonts/fractalFont.otf", 40);
+    dataText.load("Fonts/fractalFont.otf", 15);
 }
 
 //--------------------------------------------------------------
-void ofApp::update() {
+void ofApp::update()
+{
 }
 
 //--------------------------------------------------------------
-void ofApp::draw() {
+void ofApp::draw()
+{
     ofBackgroundGradient(ofColor(65), ofColor(0), OF_GRADIENT_BAR);
 
-    text.drawString("(Insert Fractal Name Here)",25,60);
+    text.drawString("(Insert Fractal Name Here)", 25, 60);
 
     ofNoFill();
-    switch (mode) {
-    case '1': {
+    switch (mode)
+    {
+    case '1':
+    {
         // Circle
         float r = 0.31 * ofGetHeight();
         angle += 0.01;
         drawMode1(ofGetWidth() / 2, ofGetHeight() / 2, r, 3);
-    } break;
-    case '2': {
+    }
+    break;
+    case '2':
+    {
         // Tree
         float length = 0.31 * ofGetHeight();
         drawMode2(ofGetWidth() / 2, ofGetHeight() - 20, 10, length, 1.5 * PI);
-    } break;
-    case '3': {
+    }
+    break;
+    case '3':
+    {
         // Sierpinski Triangle
         float size = 0.88 * ofGetHeight();
         drawMode3((ofGetWidth() - size) / 2, ofGetHeight() / 2 - 0.4 * size, size, 7);
-    } break;
-    case '4': {
+    }
+    break;
+    case '4':
+    {
         // Barnsley Fern
         drawMode4(0, 0, 10 * 1000);
-    }    break;
-    case '5': {
+    }
+    break;
+    case '5':
+    {
         // Koch SnowFlake
         SnowFlake().draw();
-    }   break;
-    case '6': {
-        //3d Fractal
-        Fractal3D(&cam).draw(map<string, float> {{"n", 3}, {"scale", 100}});
-    }   break;
+    }
+    break;
+    case '6':
+    {
+        // 3d Fractal
+        Fractal3D(&cam).draw(map<string, float>{{"n", 3}, {"scale", 100}});
+    }
+    break;
     }
 }
 
-void ofApp::drawMode1(float x, float y, float r, int n) {
-    if (n == 0) return;
+void ofApp::drawMode1(float x, float y, float r, int n)
+{
+    if (n == 0)
+        return;
 
     int delta = r * 0.35;
     ofDrawCircle(x, y, r);
@@ -73,8 +91,10 @@ void ofApp::drawMode1(float x, float y, float r, int n) {
     drawMode1(x + r * cos(angle6), y + r * sin(angle6), delta, n - 1);
 }
 
-void ofApp::drawMode2(float x, float y, int n, float length, float rad) {
-    if (n == 0) return;
+void ofApp::drawMode2(float x, float y, int n, float length, float rad)
+{
+    if (n == 0)
+        return;
 
     float x2 = x + length * cos(rad);
     float y2 = y + length * sin(rad);
@@ -85,8 +105,10 @@ void ofApp::drawMode2(float x, float y, int n, float length, float rad) {
     drawMode2(x2, y2, n - 1, 0.7 * length, rad - 0.2 * PI);
 }
 
-void ofApp::drawMode3(float x, float y, float size, int n) {
-    if (n == 0) {
+void ofApp::drawMode3(float x, float y, float size, int n)
+{
+    if (n == 0)
+    {
         return;
     }
 
@@ -100,8 +122,10 @@ void ofApp::drawMode3(float x, float y, float size, int n) {
     drawMode3((a.x + b.x) / 2, (a.y + b.y) / 2, size / 2, n - 1);
 }
 
-void ofApp::drawMode4(float x, float y, float n) {
-    if (n == 0) return;
+void ofApp::drawMode4(float x, float y, float n)
+{
+    if (n == 0)
+        return;
 
     float r = ofRandom(1);
 
@@ -126,48 +150,60 @@ void ofApp::drawMode4(float x, float y, float n) {
         drawMode4(-0.15 * x + 0.28 * y, 0.26 * x + 0.24 * y + 0.44, n - 1);
 }
 //--------------------------------------------------------------
-void ofApp::keyPressed(int key) {
-    if (key >= '1' && key <= '6'){
+void ofApp::keyPressed(int key)
+{
+    if (key >= '1' && key <= '6')
+    {
         mode = key;
     }
 }
 
 //--------------------------------------------------------------
-void ofApp::keyReleased(int key) {
+void ofApp::keyReleased(int key)
+{
 }
 
 //--------------------------------------------------------------
-void ofApp::mouseMoved(int x, int y) {
+void ofApp::mouseMoved(int x, int y)
+{
 }
 
 //--------------------------------------------------------------
-void ofApp::mouseDragged(int x, int y, int button) {
+void ofApp::mouseDragged(int x, int y, int button)
+{
 }
 
 //--------------------------------------------------------------
-void ofApp::mousePressed(int x, int y, int button) {
+void ofApp::mousePressed(int x, int y, int button)
+{
 }
 
 //--------------------------------------------------------------
-void ofApp::mouseReleased(int x, int y, int button) {
+void ofApp::mouseReleased(int x, int y, int button)
+{
 }
 
 //--------------------------------------------------------------
-void ofApp::mouseEntered(int x, int y) {
+void ofApp::mouseEntered(int x, int y)
+{
 }
 
 //--------------------------------------------------------------
-void ofApp::mouseExited(int x, int y) {
+void ofApp::mouseExited(int x, int y)
+{
 }
 
 //--------------------------------------------------------------
-void ofApp::windowResized(int w, int h) {
+void ofApp::windowResized(int w, int h)
+{
 }
 
 //--------------------------------------------------------------
-void ofApp::gotMessage(ofMessage msg) {
+void ofApp::gotMessage(ofMessage msg)
+{
 }
 
 //--------------------------------------------------------------
-void ofApp::dragEvent(ofDragInfo dragInfo) {
+void ofApp::dragEvent(ofDragInfo dragInfo)
+{
 }

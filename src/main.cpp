@@ -2,7 +2,8 @@
 #include "ofMain.h"
 
 //========================================================================
-int main() {
+int main()
+{
     ofSetupOpenGL(1440, 1000, OF_WINDOW); // <-------- setup the GL context
     ofSetFrameRate(60);
 

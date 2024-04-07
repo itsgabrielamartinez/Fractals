@@ -1,31 +1,34 @@
 #include "Fractal3d.h"
 
-
-Fractal3D::Fractal3D(ofEasyCam* cam) : cam(cam){
-    
+Fractal3D::Fractal3D(ofEasyCam *cam) : cam(cam)
+{
 }
 
-Fractal3D::~Fractal3D() {
+Fractal3D::~Fractal3D()
+{
     mesh.clear();
 }
 
-vec3 Fractal3D::centerOf(vector<vec3>& points) {
+vec3 Fractal3D::centerOf(vector<vec3> &points)
+{
     vec3 result;
-    for (vec3 v : points) {
+    for (vec3 v : points)
+    {
         result += v;
     }
     result /= points.size();
     return result;
 }
 
-void Fractal3D::draw(map<string, float> drawConfig) {
-    if (!mesh.hasVertices() || currentMeshHasDetail != extrudeAllFaces) {
+void Fractal3D::draw(map<string, float> drawConfig)
+{
+    if (!mesh.hasVertices() || currentMeshHasDetail != extrudeAllFaces)
+    {
         float scale = drawConfig["scale"];
         vector<vec3> base = {
             {-0.866025 * scale, -0.5 * scale, 0},
-            {0.866025 * scale,  -0.5 * scale, 0},
-            {0,                  scale,       0}
-        };
+            {0.866025 * scale, -0.5 * scale, 0},
+            {0, scale, 0}};
         vec3 peak = {0.0, 0.0, 1.41421 * scale / 2};
         reset();
         mesh.setMode(OF_PRIMITIVE_TRIANGLES);
@@ -46,11 +49,12 @@ void Fractal3D::draw(map<string, float> drawConfig) {
     ofSetColor(255);
     ofDisableDepthTest();
     cam->end();
-
 }
 
-void Fractal3D::generateTetrahedron(vector<vec3>& base, vec3 peak, int n) {
-    if (!n) return;
+void Fractal3D::generateTetrahedron(vector<vec3> &base, vec3 peak, int n)
+{
+    if (!n)
+        return;
     // The base of our tetrahedron will be the midpoints of the base of its parent
     vec3 midpointA = (base[0] + base[1]) / 2;
     vec3 midpointB = (base[0] + base[2]) / 2;
@@ -63,12 +67,12 @@ void Fractal3D::generateTetrahedron(vector<vec3>& base, vec3 peak, int n) {
     float height = length(peak - centerOfBase);
     vec3 temp1, temp2;
 
-    // To generate each child tetrahedron, we choose each face with one of 
+    // To generate each child tetrahedron, we choose each face with one of
     // its vertices being the peak as their bases.
     // Then we have to figure out where their peaks should be.
-    // To calculate where the peaks will be placed, we calculate the normal of the 
-    //base of the new tetrahedron, the peak is the point you land on after moving half the height in 
-    //the normal direction from the center of the base.
+    // To calculate where the peaks will be placed, we calculate the normal of the
+    // base of the new tetrahedron, the peak is the point you land on after moving half the height in
+    // the normal direction from the center of the base.
     vector<vec3> base1 = {midpointA, midpointB, peak};
     temp1 = midpointB - midpointA;
     temp2 = peak - midpointA;
@@ -114,7 +118,7 @@ void Fractal3D::generateTetrahedron(vector<vec3>& base, vec3 peak, int n) {
     mesh.addVertex(midpointA);
     mesh.addVertex(midpointB);
     mesh.addVertex(peak);
-    
+
     mesh.addVertex(midpointA);
     mesh.addVertex(midpointC);
     mesh.addVertex(peak);
@@ -126,24 +130,27 @@ void Fractal3D::generateTetrahedron(vector<vec3>& base, vec3 peak, int n) {
     generateTetrahedron(base1, peak1, n - 1);
     generateTetrahedron(base2, peak2, n - 1);
     generateTetrahedron(base3, peak3, n - 1);
-    if (n != 3 && extrudeAllFaces) { // We don't want to add the tetrahedrons from the fake base that isn't actually drawn.
+    if (n != 3 && extrudeAllFaces)
+    { // We don't want to add the tetrahedrons from the fake base that isn't actually drawn.
         generateTetrahedron(base4, peak4, n - 1);
         generateTetrahedron(base5, peak5, n - 1);
         generateTetrahedron(base6, peak6, n - 1);
     }
 }
 
-void Fractal3D::reset() {
-    mesh.clear();  
+void Fractal3D::reset()
+{
+    mesh.clear();
 }
 
-map<string, float> Fractal3D::getDefaultConfig() {
-    return map<string, float> {
+map<string, float> Fractal3D::getDefaultConfig()
+{
+    return map<string, float>{
         {"n", 3},
-        {"scale", 100}        
-    };
+        {"scale", 100}};
 }
 
-void Fractal3D::toggleDetail() {
+void Fractal3D::toggleDetail()
+{
     extrudeAllFaces = !extrudeAllFaces;
 }
