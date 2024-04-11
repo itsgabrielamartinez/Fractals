@@ -29,7 +29,7 @@ void ofApp::draw()
     case '1':
     {
         // Circle
-        float r = 0.31 * ofGetHeight();
+        float r = 0.31 * ofGetHeight(); // r is the radius of the middle circle
         angle += 0.01;
         drawMode1(ofGetWidth() / 2, ofGetHeight() / 2, r, 3);
     }
@@ -37,8 +37,8 @@ void ofApp::draw()
     case '2':
     {
         // Tree
-        float length = 0.31 * ofGetHeight();
-        drawMode2(ofGetWidth() / 2, ofGetHeight() - 20, 10, length, 1.5 * PI);
+        float length = 0.31 * ofGetHeight(); //tree's height
+        drawMode2(ofGetWidth() / 2, ofGetHeight(), 10, length, 1.5 * PI);
     }
     break;
     case '3':
@@ -75,15 +75,15 @@ void ofApp::drawMode1(float x, float y, float r, int n)
         return;
 
     int delta = r * 0.35;
-    ofDrawCircle(x, y, r);
+    ofDrawCircle(x, y, r); //dibuja el circulo grande
 
-    float angle1 = angle;
-    float angle2 = PI / 3 + angle;
+    float angle1 = angle; //cada circulo pequeno
+    float angle2 = PI / 3 + angle; 
     float angle3 = PI + angle;
     float angle4 = 2 * PI / 3 + angle;
     float angle5 = 4 * PI / 3 + angle;
-    float angle6 = 5 * PI / 3 + angle;
-    drawMode1(x + r * cos(angle1), y + r * sin(angle1), delta, n - 1);
+    float angle6 = 5 * PI / 3 + angle; 
+    drawMode1(x + r * cos(angle1), y + r * sin(angle1), delta, n - 1); //es el circulo mediano, los que estan en el borde del circle
     drawMode1(x + r * cos(angle2), y + r * sin(angle2), delta, n - 1);
     drawMode1(x + r * cos(angle3), y + r * sin(angle3), delta, n - 1);
     drawMode1(x + r * cos(angle4), y + r * sin(angle4), delta, n - 1);

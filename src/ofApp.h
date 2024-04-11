@@ -8,7 +8,7 @@ class ofApp : public ofBaseApp
 {
 private:
   char mode = '1';
-  float angle = 0;
+  float angle = 0; // se usa para crear la ilusion de que se estan moviendo y no se queden estaticos
 
 public:
   void setup();
