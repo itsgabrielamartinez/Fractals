@@ -21,14 +21,13 @@ void ofApp::draw()
 {
     ofBackgroundGradient(ofColor(65), ofColor(0), OF_GRADIENT_BAR);
 
-    text.drawString("(Insert Fractal Name Here)", 25, 60);
-
     ofNoFill();
     switch (mode)
     {
     case '1':
     {
         // Circle
+        text.drawString("Circle Fractal", 25, 60);
         float r = 0.31 * ofGetHeight(); // r is the radius of the middle circle
         angle += 0.01;
         drawMode1(ofGetWidth() / 2, ofGetHeight() / 2, r, 3);
@@ -37,13 +36,17 @@ void ofApp::draw()
     case '2':
     {
         // Tree
-        float length = 0.31 * ofGetHeight(); //tree's height
-        drawMode2(ofGetWidth() / 2, ofGetHeight(), 10, length, 1.5 * PI);
+        text.drawString("Tree Fractal", 25, 60);
+        float length = 0.31 * ofGetHeight(); //largo de las ramas
+        drawMode2(ofGetWidth() / 2, ofGetHeight()-70, 10, length, 1.5 * PI);
+        drawMode2((ofGetWidth() / 5.6)-15, ofGetHeight()-20, 10, (length-90)/2, 1.5 * PI);
+        drawMode2(ofGetWidth() / 1.2, ofGetHeight()-20, 10, (length-90)/2, 1.5 * PI); // se dividio entre tres, ya que si se dividia entre dos, se interconectaban
     }
     break;
     case '3':
     {
         // Sierpinski Triangle
+        text.drawString("Sierpinsky Triangle", 25, 60);
         float size = 0.88 * ofGetHeight();
         drawMode3((ofGetWidth() - size) / 2, ofGetHeight() / 2 - 0.4 * size, size, 7);
     }
@@ -51,18 +54,21 @@ void ofApp::draw()
     case '4':
     {
         // Barnsley Fern
+        text.drawString("Barnsley Fern", 25, 60);
         drawMode4(0, 0, 10 * 1000);
     }
     break;
     case '5':
     {
         // Koch SnowFlake
+        text.drawString("Koch SnowFlake", 25, 60);
         SnowFlake().draw();
     }
     break;
     case '6':
     {
         // 3d Fractal
+        text.drawString("3D Fractal", 25, 60);
         Fractal3D(&cam).draw(map<string, float>{{"n", 3}, {"scale", 100}});
     }
     break;
@@ -91,7 +97,8 @@ void ofApp::drawMode1(float x, float y, float r, int n)
     drawMode1(x + r * cos(angle6), y + r * sin(angle6), delta, n - 1);
 }
 
-void ofApp::drawMode2(float x, float y, int n, float length, float rad)
+void ofApp::drawMode2(float x, float y, int n, float length, float rad) //rad how much the line turns
+                                                                        //length is how long the "stick" is
 {
     if (n == 0)
         return;
@@ -120,6 +127,7 @@ void ofApp::drawMode3(float x, float y, float size, int n)
 
     drawMode3(x, y, size / 2, n - 1);
     drawMode3((a.x + b.x) / 2, (a.y + b.y) / 2, size / 2, n - 1);
+    drawMode3((c.x + a.x) / 2, (c.y + a.y) / 2, size / 2, n - 1);
 }
 
 void ofApp::drawMode4(float x, float y, float n)
