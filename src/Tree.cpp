@@ -1,0 +1,26 @@
+#include "Tree.h"
+
+using namespace std;
+
+void Tree::draw(){
+    text.drawString("Tree Fractal", 25, 60);
+    float length = 0.31 * ofGetHeight(); //largo de las ramas
+    drawTree(ofGetWidth() / 2, ofGetHeight()-70, 10, length, 1.5 * PI);
+    drawTree((ofGetWidth() / 5.6)-15, ofGetHeight()-20, 10, (length-90)/2, 1.5 * PI);
+    drawTree(ofGetWidth() / 1.2, ofGetHeight()-20, 10, (length-90)/2, 1.5 * PI); // se dividio entre tres, ya que si se dividia entre dos, se interconectaban
+}
+
+void Tree::drawTree(float x, float y, int n, float length, float rad) //rad how much the line turns
+                                                                        //length is how long the "stick" is
+{
+    if (n == 0)
+        return;
+
+    float x2 = x + length * cos(rad);
+    float y2 = y + length * sin(rad);
+
+    ofDrawLine(x, y, x2, y2);
+
+    drawTree(x2, y2, n - 1, 0.7 * length, rad + 0.2 * PI);
+    drawTree(x2, y2, n - 1, 0.7 * length, rad - 0.2 * PI);
+}
