@@ -1,16 +1,21 @@
 #pragma once
 
 #include <cmath>
+#include "Circle.h"
+#include "Tree.h"
+#include "Sierpinski.h"
+#include "Barnsley.h"
+#include "Snowflake.h"
+#include "Fractal3D.h"
 
 #include "ofMain.h"
 
 class ofApp : public ofBaseApp
 {
-private:
-  char mode = '1';
-  float angle = 0; // se usa para crear la ilusion de que se estan moviendo y no se queden estaticos
 
 public:
+  char mode = '0';
+  int index = 0;
   void setup();
   void update();
   void draw();
@@ -27,12 +32,11 @@ public:
   void dragEvent(ofDragInfo dragInfo);
   void gotMessage(ofMessage msg);
 
-  void drawMode1(float x, float y, float r, int n);
-  void drawMode2(float x, float y, int n, float length, float rad);
-  void drawMode3(float x, float y, float size, int n);
-  void drawMode4(float x, float y, float n);
-
   ofEasyCam cam;
+
+  vector <Fractal*> fractals;
+
   ofTrueTypeFont text;
   ofTrueTypeFont dataText;
+
 };
