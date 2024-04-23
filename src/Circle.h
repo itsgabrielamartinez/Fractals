@@ -1,5 +1,4 @@
 #pragma once 
-#include "ofMain.h"
 #include "AbstractFractal.h"
 
 using namespace std;
@@ -14,4 +13,3 @@ class Circle : public AbstractFractal{
 
         virtual void draw();
 };
-

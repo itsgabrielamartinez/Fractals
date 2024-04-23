@@ -3,7 +3,6 @@
 using namespace std;
 
 void Tree::draw(){
-    text.drawString("Tree Fractal", 25, 60);
     float length = 0.31 * ofGetHeight(); //largo de las ramas
     drawTree(ofGetWidth() / 2, ofGetHeight()-70, 10, length, 1.5 * PI);
     drawTree((ofGetWidth() / 5.6)-15, ofGetHeight()-20, 10, (length-90)/2, 1.5 * PI);

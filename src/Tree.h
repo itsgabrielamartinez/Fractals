@@ -1,5 +1,4 @@
 #pragma once 
-#include "ofMain.h"
 #include "AbstractFractal.h"
 
 using namespace std;

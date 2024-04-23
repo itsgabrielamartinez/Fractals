@@ -3,7 +3,6 @@
 using namespace std;
 
 void Barnsley::draw() {
-    text.drawString("Barnsley Fern", 25, 60);
     drawBarnsley(0, 0, 10 * 1000);
 }
 

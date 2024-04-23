@@ -3,7 +3,6 @@
 using namespace std;
 
 void Circle::draw(){
-    text.drawString("Circle Fractal", 25, 60);
     float r = 0.31 * ofGetHeight();
     angle += 0.01;
     drawCircle(ofGetWidth() / 2, ofGetHeight() / 2, r, 3);
