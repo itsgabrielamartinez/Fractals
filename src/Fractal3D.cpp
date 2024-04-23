@@ -1,8 +1,9 @@
 #include "Fractal3d.h"
 
-Fractal3D::Fractal3D(ofEasyCam *cam) : cam(cam)
-{
-}
+using namespace std;
+
+// Fractal3D::Fractal3D(string name, int level, ofEasyCam (*cam)): AbstractFractal(name, level), cam(cam){
+// }
 
 Fractal3D::~Fractal3D()
 {
@@ -18,6 +19,10 @@ vec3 Fractal3D::centerOf(vector<vec3> &points)
     }
     result /= points.size();
     return result;
+}
+void Fractal3D::draw(){
+    Fractal3D::reset(); // mesh no lo dibujara, al menos que este vacío
+    Fractal3D::draw(map<string, float>{{"n", this->getLevel()}, {"scale", 100}});
 }
 
 void Fractal3D::draw(map<string, float> drawConfig)
