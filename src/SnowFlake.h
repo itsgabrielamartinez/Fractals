@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ofMain.h"
+#include "AbstractFractal.h"
 #include <cmath>
 
 /**
@@ -8,7 +8,7 @@
  *
  */
 
-class SnowFlake
+class SnowFlake : public AbstractFractal
 {
 private:
   glm::vec2 start;
@@ -17,6 +17,7 @@ private:
 public:
   SnowFlake();
   SnowFlake(glm::vec2 start, glm::vec2 end);
+  SnowFlake(string name, int level) : AbstractFractal(name, level){} //constructor que hereda
 
   glm::vec2 getStart() const { return start; }
   glm::vec2 getEnd() const { return end; }

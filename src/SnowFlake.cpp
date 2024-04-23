@@ -1,8 +1,8 @@
 #include "SnowFlake.h"
 
-SnowFlake::SnowFlake()
-{
-}
+// SnowFlake::SnowFlake()
+// {
+// }
 
 SnowFlake::SnowFlake(glm::vec2 start, glm::vec2 end)
 {
