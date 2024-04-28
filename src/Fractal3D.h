@@ -23,4 +23,9 @@ public:
     void reset();
     map<string, float> getDefaultConfig();
     void toggleDetail();
+
+    int level3d = 0; // (0-9)
+    vector<ofColor> color3D{ofColor::red, ofColor::orange, ofColor::yellow, ofColor::yellowGreen,
+                            ofColor::green, ofColor::lightSeaGreen, ofColor::blue, ofColor::indigo,
+                            ofColor::violet, ofColor::white};
 };
