@@ -1,12 +1,12 @@
+
 #include "ofApp.h"
-#include "SnowFlake.h"
-#include "Fractal3D.h"
 
 //--------------------------------------------------------------
 void ofApp::setup()
 {
     cam.setUpAxis({0, 0, 1});
     cam.setDistance(200);
+
     text.load("Fonts/fractalFont.otf", 40);
     dataText.load("Fonts/fractalFont.otf", 15);
     fractals.push_back(new Circle("Circle Fractal", 3));
@@ -15,6 +15,7 @@ void ofApp::setup()
     fractals.push_back(new Barnsley("Barnsley Fern", 10000));
     fractals.push_back(new SnowFlake("Koch Snowflake", 5));
     fractals.push_back(new Fractal3D("3D Fractal", 3 , &cam));
+    fractals.push_back(new NewFractal("Sea Shell", 49));
 }
 
 //--------------------------------------------------------------
@@ -26,6 +27,8 @@ void ofApp::update()
 void ofApp::draw()
 {   
     ofBackgroundGradient(ofColor(65), ofColor(0), OF_GRADIENT_BAR);
+    ofDrawBitmapString(to_string(mouseX), 10,10);
+	ofDrawBitmapString(to_string(mouseY), 90,10);
     text.drawString(fractals[index]->getName(), 25, 60);
 
     ofNoFill();
@@ -41,31 +44,29 @@ void ofApp::draw()
         fractals[1]->draw();
     }
     break;
-    case '2': // 
+    case '2': // triangle
     {
         fractals[2]->draw();
     }
     break;
-    case '3':
+    case '3': //Barnsley
     {
         fractals[3]->draw();
     }
     break;
-    case '4':
+    case '4': //snowflake
     {
         fractals[4]->draw();
     }
     break;
-    case '5':
+    case '5': //Fractal3D
     {
         fractals[5]->draw();
     }
     break;
-    case '6':
+    case '6': //Newfractal
     {
-        // 3d Fractal
-        // text.drawString("3D Fractal", 25, 60);
-        
+        fractals[6]->draw();
     }
     break;
     }
@@ -77,7 +78,7 @@ void ofApp::keyPressed(int key)
     if (key >= '0' && key <= '6') //puse 6 para cuando ponga el que tenemos que anadir
     {
         mode = key;
-        index = key - '0';
+        index = key - '0'; //convierte el key a integer para que pueda usar el drawstring de cada uno
     }
 }
 

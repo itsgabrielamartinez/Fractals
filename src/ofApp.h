@@ -1,5 +1,5 @@
 #pragma once
-
+#include "ofMain.h"
 #include <cmath>
 #include "Circle.h"
 #include "Tree.h"
@@ -7,8 +7,7 @@
 #include "Barnsley.h"
 #include "Snowflake.h"
 #include "Fractal3D.h"
-
-#include "ofMain.h"
+#include "NewFractal.h"
 
 class ofApp : public ofBaseApp
 {
