@@ -3,7 +3,7 @@
 using namespace std;
 
 void Barnsley::draw() {
-    drawBarnsley(0, 0, 10 * 1000);
+    drawBarnsley(0, 0, this->getLevel());
 }
 
 void Barnsley::drawBarnsley(float x, float y, float n)

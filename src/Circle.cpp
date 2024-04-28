@@ -5,7 +5,7 @@ using namespace std;
 void Circle::draw(){
     float r = 0.31 * ofGetHeight();
     angle += 0.01;
-    drawCircle(ofGetWidth() / 2, ofGetHeight() / 2, r, 3);
+    drawCircle(ofGetWidth() / 2, ofGetHeight() / 2, r, this->getLevel());
 }
 
 void Circle::drawCircle(float x, float y, float r, int n)
