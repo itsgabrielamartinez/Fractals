@@ -218,7 +218,7 @@ void ofApp::keyPressed(int key)
             }
             break;
         case '1':
-            treeLevel += 5;
+            treeLevel += 1;
             if (treeLevel >= 15)
             {
                 treeLevel = 15;
