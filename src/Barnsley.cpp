@@ -2,7 +2,8 @@
 
 using namespace std;
 
-void Barnsley::draw() {
+void Barnsley::draw()
+{
     drawBarnsley(0, 0, this->getLevel());
 }
 

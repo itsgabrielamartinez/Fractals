@@ -1,4 +1,3 @@
-
 #include "ofApp.h"
 
 //--------------------------------------------------------------
@@ -9,26 +8,34 @@ void ofApp::setup()
 
     text.load("Fonts/fractalFont.otf", 40);
     dataText.load("Fonts/fractalFont.otf", 15);
-    fractals.push_back(new Circle("Circle Fractal", 3));
-    fractals.push_back(new Tree("Tree Fractal", 10));
-    fractals.push_back(new Sierpinski("Sierpinsky Triangle", 7));
-    fractals.push_back(new Barnsley("Barnsley Fern", 10000));
-    fractals.push_back(new SnowFlake("Koch Snowflake", 5));
-    fractals.push_back(new Fractal3D("3D Fractal", 3 , &cam));
+
+    fractals.push_back(new Circle("Circle Fractal", circleLevel));
+    fractals.push_back(new Tree("Tree Fractal", treeLevel));
+    fractals.push_back(new Sierpinski("Sierpinsky Triangle", triangleLevel));
+    fractals.push_back(new Barnsley("Barnsley Fern", fernLevel));
+    fractals.push_back(new SnowFlake("Koch Snowflake", snowflake.snowflakeLevel));
+    fractals.push_back(new Fractal3D("3D Fractal", level3d, &cam));
     fractals.push_back(new NewFractal("Sea Shell", 49));
 }
 
 //--------------------------------------------------------------
 void ofApp::update()
 {
+    fractals[0]->setLevel(circleLevel);
+    fractals[1]->setLevel(treeLevel);
+    fractals[2]->setLevel(triangleLevel);
+    fractals[3]->setLevel(fernLevel);
+    fractals[4]->setLevel(snowflake.snowflakeLevel);
+    fractals[5]->setLevel(level3d);
+    fractals[6]->setLevel(49);
 }
 
 //--------------------------------------------------------------
 void ofApp::draw()
 {
     ofBackgroundGradient(ofColor(65), ofColor(0), OF_GRADIENT_BAR);
-    ofDrawBitmapString(to_string(mouseX), 10,10);
-	ofDrawBitmapString(to_string(mouseY), 90,10);
+    ofDrawBitmapString(to_string(mouseX), 10, 10);
+    ofDrawBitmapString(to_string(mouseY), 90, 10);
     text.drawString(fractals[index]->getName(), 25, 60);
 
     ofNoFill();
@@ -64,7 +71,7 @@ void ofApp::draw()
         fractals[5]->draw();
     }
     break;
-    case '6': //Newfractal
+    case '6': // Newfractal
     {
         fractals[6]->draw();
     }
@@ -78,7 +85,8 @@ void ofApp::draw()
                                     "3) Sierpinski Triangle Level: " + to_string(triangleLevel) + "\n\n" +
                                     "4) Barnsley Fern Level: " + to_string(fernLevel) + "\n\n" +
                                     "5) Koch SnowFlake Level: " + to_string(snowflake.snowflakeLevel) + "\n\n" +
-                                    "6) 3D Fractal Level: " + to_string(level3d);
+                                    "6) 3D Fractal Level: " + to_string(level3d) + "\n\n" +
+                                    "7) Seashell Level: " + to_string(0);
         dataText.drawString(debuggingLevelText, 25, 300);
 
         string debuggingArrowKeysText = "Press Right Arrow to Level Up the Recursion\n\nPress Left Arrow to Level Down the Recursion";
@@ -92,7 +100,7 @@ void ofApp::keyPressed(int key)
     if (key >= '0' && key <= '6') // puse 6 para cuando ponga el que tenemos que anadir
     {
         mode = key;
-        index = key - '0'; //convierte el key a integer para que pueda usar el drawstring de cada uno
+        index = key - '0'; // convierte el key a integer para que pueda usar el drawstring de cada uno
     }
 
     if (key == 'd') // turns on the debugging info
