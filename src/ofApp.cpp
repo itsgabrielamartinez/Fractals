@@ -15,6 +15,7 @@ void ofApp::setup()
     fractals.push_back(new Barnsley("Barnsley Fern", 10000));
     fractals.push_back(new SnowFlake("Koch Snowflake", 5));
     fractals.push_back(new Fractal3D("3D Fractal", 3 , &cam));
+    fractals.push_back(new NewFractal("Sea Shell", 49));
 }
 
 //--------------------------------------------------------------
@@ -65,9 +66,7 @@ void ofApp::draw()
     break;
     case '6': //Newfractal
     {
-        // 3d Fractal
-        // text.drawString("3D Fractal", 25, 60);
-        
+        fractals[6]->draw();
     }
     break;
     }
