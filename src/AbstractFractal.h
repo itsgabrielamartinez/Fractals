@@ -1,3 +1,4 @@
+#pragma once
 #include "ofMain.h"
 #include "Fractal.h"
 
@@ -8,17 +9,20 @@ private:
     int level;
 
 public:
+    AbstractFractal(){};
     AbstractFractal(string name, int level)
     {
         this->name = name;
         this->level = level;
     };
 
-    virtual void setLevel(int level) { this->level = level; }
-    virtual void setName(int name) { this->name = name; }
-
+    // getters
     virtual int getLevel() { return level; }
     virtual string getName() { return name; }
+
+    // setters
+    virtual void setLevel(int level) { this->level = level; }
+    virtual void setName(string name) { this->name = name; }
 
     virtual void draw() = 0;
 };

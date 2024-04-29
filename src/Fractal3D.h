@@ -1,10 +1,10 @@
 #pragma once
 
-#include "ofMain.h"
+#include "AbstractFractal.h"
 
 using namespace glm;
 
-class Fractal3D
+class Fractal3D : public AbstractFractal
 {
 private:
     ofMesh mesh;
@@ -13,18 +13,21 @@ private:
     bool extrudeAllFaces = false;
 
 public:
-    Fractal3D(ofEasyCam *cam);
+    Fractal3D(string name, int level, ofEasyCam *cam) : AbstractFractal(name, level), cam(cam) {}
     ~Fractal3D();
 
     vec3 centerOf(vector<vec3> &points);
 
+    void draw();
     void draw(map<string, float>);
     void generateTetrahedron(vector<vec3> &base, vec3 peak, int n);
     void reset();
     map<string, float> getDefaultConfig();
     void toggleDetail();
 
-    int level3d = 0; // (0-9)
+    ofTrueTypeFont text;
+    ofTrueTypeFont dataText;
+
     vector<ofColor> color3D{ofColor::red, ofColor::orange, ofColor::yellow, ofColor::yellowGreen,
                             ofColor::green, ofColor::lightSeaGreen, ofColor::blue, ofColor::indigo,
                             ofColor::violet, ofColor::white};

@@ -1,11 +1,10 @@
 #pragma once
-#include "ofMain.h"
 #include <string>
 
 class Fractal
 {
 public:
-    virtual void setLevel(int n) = 0;
+    virtual void setLevel(int level) = 0;
     virtual void setName(string name) = 0;
 
     virtual string getName() = 0;
