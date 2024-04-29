@@ -11,15 +11,18 @@ void NewFractal::draw(){
     initialLength = 5;
     initialAngle = 0.0;
 
-    drawSeaShell(centerX, centerY, initialLength, initialAngle, this->getLevel());
+    drawSeaShell(centerX, centerY, initialLength, initialAngle, this->getLevel()* 1000);
 }
 
 void NewFractal::drawSeaShell(double x, double y, double length, double angle, int level){
     double nextX = x + length * cos(angle); //calcula la prox posicion del espiral
     double nextY = y + length * sin (angle);
 
-    if (level < 0){ //base case
+    if (level == 51){ //base case
         ofDrawLine(1365, 880, 1037, 681);
+    }
+
+    if(level <= 1){
         return;
     }
 
