@@ -39,10 +39,16 @@ public:
   int triangleLevel = 1;             // (1-10)
   int fernLevel = 5;                 // (5-50)
   SnowFlake snowflake = SnowFlake(); // (1-6)
-  int level3d = 0;                   // (0-9)
+  int level3d = 1;                   // (1-9)
+  int shellLevel = 1;               // (1-51)
+
+  int timer = 0;
 
   int Dpressed = 0;
   bool debugging = false;
+  bool animation = false;
+  bool going_up = false;
+  bool going_down = false;
 
   ofEasyCam cam;
 

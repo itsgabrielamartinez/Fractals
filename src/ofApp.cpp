@@ -27,7 +27,24 @@ void ofApp::update()
     fractals[3]->setLevel(fernLevel);
     fractals[4]->setLevel(snowflake.snowflakeLevel);
     fractals[5]->setLevel(level3d);
-    fractals[6]->setLevel(49);
+    fractals[6]->setLevel(shellLevel);
+
+    if (animation && going_up){
+        timer +=1;
+        keyPressed(OF_KEY_RIGHT);
+        if (fractals[0]->getLevel() == 5){
+            going_up = false;
+            going_down = true;
+        }
+    }
+    else if (animation && going_down){
+        timer +=1;
+        keyPressed(OF_KEY_LEFT);
+        if (fractals[0]->getLevel() == 1){
+            going_up = true;
+            going_down = false;
+        }
+    }
 }
 
 //--------------------------------------------------------------
@@ -41,41 +58,41 @@ void ofApp::draw()
     ofNoFill();
     switch (mode)
     {
-    case '0': // circle
-    {
-        fractals[0]->draw();
-    }
-    break;
-    case '1': // tree
-    {
-        fractals[1]->draw();
-    }
-    break;
-    case '2': // triangle
-    {
-        fractals[2]->draw();
-    }
-    break;
-    case '3':
-    {
-        fractals[3]->draw();
-    }
-    break;
-    case '4':
-    {
-        fractals[4]->draw();
-    }
-    break;
-    case '5':
-    {
-        fractals[5]->draw();
-    }
-    break;
-    case '6': // Newfractal
-    {
-        fractals[6]->draw();
-    }
-    break;
+        case '0': // circle
+        {
+            fractals[0]->draw();
+        }
+        break;
+        case '1': // tree
+        {
+            fractals[1]->draw();
+        }
+        break;
+        case '2': // triangle
+        {
+            fractals[2]->draw();
+        }
+        break;
+        case '3':
+        {
+            fractals[3]->draw();
+        }
+        break;
+        case '4':
+        {
+            fractals[4]->draw();
+        }
+        break;
+        case '5':
+        {
+            fractals[5]->draw();
+        }
+        break;
+        case '6': // Newfractal
+        {
+            fractals[6]->draw();
+        }
+        break;
     }
 
     if (debugging)
@@ -102,6 +119,18 @@ void ofApp::keyPressed(int key)
         mode = key;
         index = key - '0'; // convierte el key a integer para que pueda usar el drawstring de cada uno
     }
+    if (key == ' '){ //spacebar
+        timer = 0;
+        animation = !animation;
+        going_up = true;
+        fractals[0]->setLevel(circleLevel);
+        fractals[1]->setLevel(treeLevel);
+        fractals[2]->setLevel(triangleLevel);
+        fractals[3]->setLevel(fernLevel);
+        fractals[4]->setLevel(snowflake.snowflakeLevel);
+        fractals[5]->setLevel(level3d);
+        fractals[6]->setLevel(shellLevel);
+    }
 
     if (key == 'd') // turns on the debugging info
     {
@@ -121,7 +150,9 @@ void ofApp::keyPressed(int key)
         switch (mode)
         {
         case '0':
-            circleLevel -= 1;
+            if (timer % 60 == 0){
+                circleLevel -= 1;
+            }
             if (circleLevel <= 1)
             {
                 circleLevel = 1;
@@ -142,7 +173,7 @@ void ofApp::keyPressed(int key)
             }
             break;
         case '3':
-            fernLevel -= 1;
+            fernLevel -= 5;
             if (fernLevel <= 5)
             {
                 fernLevel = 5;
@@ -157,9 +188,16 @@ void ofApp::keyPressed(int key)
             break;
         case '5':
             level3d -= 1;
-            if (level3d <= 0)
+            if (level3d <= 1)
             {
-                level3d = 0;
+                level3d = 1;
+            }
+            break;
+        case '6':
+            shellLevel-=1;
+            if (shellLevel <= 1)
+            {
+                shellLevel = 1;
             }
             break;
         default:
@@ -171,14 +209,16 @@ void ofApp::keyPressed(int key)
         switch (mode)
         {
         case '0':
-            circleLevel += 1;
+            if (timer % 60 == 0){
+                circleLevel += 1;
+            }
             if (circleLevel >= 5)
             {
                 circleLevel = 5;
             }
             break;
         case '1':
-            treeLevel += 1;
+            treeLevel += 5;
             if (treeLevel >= 15)
             {
                 treeLevel = 15;
@@ -192,7 +232,7 @@ void ofApp::keyPressed(int key)
             }
             break;
         case '3':
-            fernLevel += 1;
+            fernLevel += 5;
             if (fernLevel >= 50)
             {
                 fernLevel = 50;
@@ -210,6 +250,13 @@ void ofApp::keyPressed(int key)
             if (level3d >= 9)
             {
                 level3d = 9;
+            }
+            break;
+        case '6':
+            shellLevel+=1;
+            if (shellLevel >= 51)
+            {
+                shellLevel = 51;
             }
             break;
         default:
