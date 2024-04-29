@@ -18,9 +18,9 @@ void SnowFlake::draw()
     glm::vec2 p2 = {(ofGetWidth() + size) / 2, (ofGetHeight() - size * sin(PI / 3)) / 2 + 0.15 * size};
     glm::vec2 p3 = {ofGetWidth() / 2, (ofGetHeight() + size * sin(PI / 3)) / 2 + 0.15 * size};
 
-    draw(snowflakeLevel, new SnowFlake(p1, p2), snowflakeColors[snowflakeLevel]);
-    draw(snowflakeLevel, new SnowFlake(p2, p3), snowflakeColors[snowflakeLevel]);
-    draw(snowflakeLevel, new SnowFlake(p3, p1), snowflakeColors[snowflakeLevel]);
+    draw(this->getLevel(), new SnowFlake(p1, p2), snowflakeColors[snowflakeLevel]);
+    draw(this->getLevel(), new SnowFlake(p2, p3), snowflakeColors[snowflakeLevel]);
+    draw(this->getLevel(), new SnowFlake(p3, p1), snowflakeColors[snowflakeLevel]);
 }
 void SnowFlake::draw(int n, SnowFlake *flake, ofColor c)
 {
