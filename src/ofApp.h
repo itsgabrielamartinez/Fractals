@@ -5,7 +5,7 @@
 #include "Tree.h"
 #include "Sierpinski.h"
 #include "Barnsley.h"
-#include "Snowflake.h"
+#include "SnowFlake.h"
 #include "Fractal3D.h"
 #include "NewFractal.h"
 
@@ -31,11 +31,23 @@ public:
   void dragEvent(ofDragInfo dragInfo);
   void gotMessage(ofMessage msg);
 
+  bool isEven(int num);
+
+  // Fractal Levels
+  int circleLevel = 1;               // (1-5)
+  int treeLevel = 1;                 // (1-15)
+  int triangleLevel = 1;             // (1-10)
+  int fernLevel = 5;                 // (5-50)
+  SnowFlake snowflake = SnowFlake(); // (1-6)
+  int level3d = 0;                   // (0-9)
+
+  int Dpressed = 0;
+  bool debugging = false;
+
   ofEasyCam cam;
 
-  vector <Fractal*> fractals;
+  vector<Fractal *> fractals;
 
   ofTrueTypeFont text;
   ofTrueTypeFont dataText;
-
 };

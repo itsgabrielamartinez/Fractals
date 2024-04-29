@@ -18,20 +18,20 @@ void SnowFlake::draw()
     glm::vec2 p2 = {(ofGetWidth() + size) / 2, (ofGetHeight() - size * sin(PI / 3)) / 2 + 0.15 * size};
     glm::vec2 p3 = {ofGetWidth() / 2, (ofGetHeight() + size * sin(PI / 3)) / 2 + 0.15 * size};
 
-    draw(this->getLevel(), new SnowFlake(p1, p2));
-    draw(this->getLevel(), new SnowFlake(p2, p3));
-    draw(this->getLevel(), new SnowFlake(p3, p1));
+    draw(snowflakeLevel, new SnowFlake(p1, p2), snowflakeColors[snowflakeLevel]);
+    draw(snowflakeLevel, new SnowFlake(p2, p3), snowflakeColors[snowflakeLevel]);
+    draw(snowflakeLevel, new SnowFlake(p3, p1), snowflakeColors[snowflakeLevel]);
 }
-void SnowFlake::draw(int n, SnowFlake *flake)
+void SnowFlake::draw(int n, SnowFlake *flake, ofColor c)
 {
     if (n < 2)
         ofDrawLine(flake->getStart(), flake->getEnd());
     else
     {
-        draw(n - 1, new SnowFlake(flake->getA(), flake->getB()));
-        draw(n - 1, new SnowFlake(flake->getB(), flake->getC()));
-        draw(n - 1, new SnowFlake(flake->getC(), flake->getD()));
-        draw(n - 1, new SnowFlake(flake->getD(), flake->getE()));
+        draw(n - 1, new SnowFlake(flake->getA(), flake->getB()), snowflakeColors[snowflakeLevel]);
+        draw(n - 1, new SnowFlake(flake->getB(), flake->getC()), snowflakeColors[snowflakeLevel]);
+        draw(n - 1, new SnowFlake(flake->getC(), flake->getD()), snowflakeColors[snowflakeLevel]);
+        draw(n - 1, new SnowFlake(flake->getD(), flake->getE()), snowflakeColors[snowflakeLevel]);
     }
     delete flake;
 }

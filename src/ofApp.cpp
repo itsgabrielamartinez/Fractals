@@ -15,7 +15,6 @@ void ofApp::setup()
     fractals.push_back(new Barnsley("Barnsley Fern", 10000));
     fractals.push_back(new SnowFlake("Koch Snowflake", 5));
     fractals.push_back(new Fractal3D("3D Fractal", 3 , &cam));
-    fractals.push_back(new NewFractal("Sea Shell", 49));
 }
 
 //--------------------------------------------------------------
@@ -25,7 +24,7 @@ void ofApp::update()
 
 //--------------------------------------------------------------
 void ofApp::draw()
-{   
+{
     ofBackgroundGradient(ofColor(65), ofColor(0), OF_GRADIENT_BAR);
     ofDrawBitmapString(to_string(mouseX), 10,10);
 	ofDrawBitmapString(to_string(mouseY), 90,10);
@@ -34,12 +33,12 @@ void ofApp::draw()
     ofNoFill();
     switch (mode)
     {
-    case '0': //circle
+    case '0': // circle
     {
         fractals[0]->draw();
     }
     break;
-    case '1': //tree
+    case '1': // tree
     {
         fractals[1]->draw();
     }
@@ -49,36 +48,166 @@ void ofApp::draw()
         fractals[2]->draw();
     }
     break;
-    case '3': //Barnsley
+    case '3':
     {
         fractals[3]->draw();
     }
     break;
-    case '4': //snowflake
+    case '4':
     {
         fractals[4]->draw();
     }
     break;
-    case '5': //Fractal3D
+    case '5':
     {
         fractals[5]->draw();
     }
     break;
     case '6': //Newfractal
     {
-        fractals[6]->draw();
+        // 3d Fractal
+        // text.drawString("3D Fractal", 25, 60);
+        
     }
     break;
+    }
+
+    if (debugging)
+    {
+        string debuggingLevelText = "1) Circle Level: " + to_string(circleLevel) + "\n\n" +
+                                    "2) Tree Level: " + to_string(treeLevel) + "\n\n" +
+                                    "3) Sierpinski Triangle Level: " + to_string(triangleLevel) + "\n\n" +
+                                    "4) Barnsley Fern Level: " + to_string(fernLevel) + "\n\n" +
+                                    "5) Koch SnowFlake Level: " + to_string(snowflake.snowflakeLevel) + "\n\n" +
+                                    "6) 3D Fractal Level: " + to_string(level3d);
+        dataText.drawString(debuggingLevelText, 25, 300);
+
+        string debuggingArrowKeysText = "Press Right Arrow to Level Up the Recursion\n\nPress Left Arrow to Level Down the Recursion";
+        dataText.drawString(debuggingArrowKeysText, 1050, 30);
     }
 }
 
 //--------------------------------------------------------------
 void ofApp::keyPressed(int key)
 {
-    if (key >= '0' && key <= '6') //puse 6 para cuando ponga el que tenemos que anadir
+    if (key >= '0' && key <= '6') // puse 6 para cuando ponga el que tenemos que anadir
     {
         mode = key;
         index = key - '0'; //convierte el key a integer para que pueda usar el drawstring de cada uno
+    }
+
+    if (key == 'd') // turns on the debugging info
+    {
+        Dpressed += 1;
+        if (!isEven(Dpressed))
+        {
+            debugging = true;
+        }
+        else
+        {
+            debugging = false;
+        }
+    }
+
+    if (key == OF_KEY_LEFT) // manages levels when left arrow is pressed (decreases by 1)
+    {
+        switch (mode)
+        {
+        case '0':
+            circleLevel -= 1;
+            if (circleLevel <= 1)
+            {
+                circleLevel = 1;
+            }
+            break;
+        case '1':
+            treeLevel -= 1;
+            if (treeLevel <= 1)
+            {
+                treeLevel = 1;
+            }
+            break;
+        case '2':
+            triangleLevel -= 1;
+            if (triangleLevel <= 1)
+            {
+                triangleLevel = 1;
+            }
+            break;
+        case '3':
+            fernLevel -= 1;
+            if (fernLevel <= 5)
+            {
+                fernLevel = 5;
+            }
+            break;
+        case '4':
+            snowflake.snowflakeLevel -= 1;
+            if (snowflake.snowflakeLevel <= 1)
+            {
+                snowflake.snowflakeLevel = 1;
+            }
+            break;
+        case '5':
+            level3d -= 1;
+            if (level3d <= 0)
+            {
+                level3d = 0;
+            }
+            break;
+        default:
+            break;
+        }
+    }
+    else if (key == OF_KEY_RIGHT) // manages levels when right arrow is pressed (increases by 1)
+    {
+        switch (mode)
+        {
+        case '0':
+            circleLevel += 1;
+            if (circleLevel >= 5)
+            {
+                circleLevel = 5;
+            }
+            break;
+        case '1':
+            treeLevel += 1;
+            if (treeLevel >= 15)
+            {
+                treeLevel = 15;
+            }
+            break;
+        case '2':
+            triangleLevel += 1;
+            if (triangleLevel >= 10)
+            {
+                triangleLevel = 10;
+            }
+            break;
+        case '3':
+            fernLevel += 1;
+            if (fernLevel >= 50)
+            {
+                fernLevel = 50;
+            }
+            break;
+        case '4':
+            snowflake.snowflakeLevel += 1;
+            if (snowflake.snowflakeLevel >= 6)
+            {
+                snowflake.snowflakeLevel = 6;
+            }
+            break;
+        case '5':
+            level3d += 1;
+            if (level3d >= 9)
+            {
+                level3d = 9;
+            }
+            break;
+        default:
+            break;
+        }
     }
 }
 
@@ -130,4 +259,14 @@ void ofApp::gotMessage(ofMessage msg)
 //--------------------------------------------------------------
 void ofApp::dragEvent(ofDragInfo dragInfo)
 {
+}
+
+//--------------------------------------------------------------
+bool ofApp::isEven(int num)
+{
+    if (num % 2 == 0)
+    {
+        return true;
+    }
+    return false;
 }

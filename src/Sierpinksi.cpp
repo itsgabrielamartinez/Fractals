@@ -2,7 +2,8 @@
 
 using namespace std;
 
-void Sierpinski::draw(){
+void Sierpinski::draw()
+{
     float size = 0.88 * ofGetHeight();
     drawSierpinski((ofGetWidth() - size) / 2, ofGetHeight() / 2 - 0.4 * size, size, this->getLevel());
 }
