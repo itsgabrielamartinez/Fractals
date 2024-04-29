@@ -11,7 +11,7 @@ void NewFractal::draw(){
     initialLength = 5;
     initialAngle = 0.0;
 
-    drawSeaShell(centerX, centerY, initialLength, initialAngle, this->getLevel()* 1000);
+    drawSeaShell(centerX, centerY, initialLength, initialAngle, this->getLevel());
 }
 
 void NewFractal::drawSeaShell(double x, double y, double length, double angle, int level){

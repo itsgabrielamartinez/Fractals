@@ -103,7 +103,7 @@ void ofApp::draw()
                                     "4) Barnsley Fern Level: " + to_string(fernLevel) + "\n\n" +
                                     "5) Koch SnowFlake Level: " + to_string(snowflake.snowflakeLevel) + "\n\n" +
                                     "6) 3D Fractal Level: " + to_string(level3d) + "\n\n" +
-                                    "7) Seashell Level: " + to_string(0);
+                                    "7) Seashell Level: " + to_string(shellLevel);
         dataText.drawString(debuggingLevelText, 25, 300);
 
         string debuggingArrowKeysText = "Press Right Arrow to Level Up the Recursion\n\nPress Left Arrow to Level Down the Recursion";
@@ -209,7 +209,7 @@ void ofApp::keyPressed(int key)
         switch (mode)
         {
         case '0':
-            if (timer % 60 == 0){
+            if (timer % 30 == 0){
                 circleLevel += 1;
             }
             if (circleLevel >= 5)
@@ -233,9 +233,9 @@ void ofApp::keyPressed(int key)
             break;
         case '3':
             fernLevel += 5;
-            if (fernLevel >= 50)
+            if (fernLevel >= 49)
             {
-                fernLevel = 50;
+                fernLevel = 49;
             }
             break;
         case '4':
