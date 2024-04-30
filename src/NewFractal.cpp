@@ -2,7 +2,8 @@
 
 using namespace std;
 
-void NewFractal::draw(){
+void NewFractal::draw()
+{
 
     width = ofGetWidth();
     height = ofGetHeight();
@@ -14,23 +15,26 @@ void NewFractal::draw(){
     drawSeaShell(centerX, centerY, initialLength, initialAngle, this->getLevel());
 }
 
-void NewFractal::drawSeaShell(double x, double y, double length, double angle, int level){
-    double nextX = x + length * cos(angle); //calcula la prox posicion del espiral
-    double nextY = y + length * sin (angle);
+void NewFractal::drawSeaShell(double x, double y, double length, double angle, int level)
+{
+    double nextX = x + length * cos(angle); // calcula la prox posicion del espiral
+    double nextY = y + length * sin(angle);
 
-    if (level == 51){ //base case
+    ofSetColor(seashellColors[this->getLevel() - 1]);
+
+    if (level == 51)
+    { // base case
         ofDrawLine(1365, 880, 1037, 681);
     }
 
-    if(level <= 1){
+    if (level <= 1)
+    {
         return;
     }
 
-    ofDrawLine(x, y , nextX, nextY); //dibuja una linea de un punto a otro
+    ofDrawLine(x, y, nextX, nextY); // dibuja una linea de un punto a otro
 
     double newLength = length * 1.1; // calcula largo y angulo del proximo segmento
     double newAngle = angle + 0.8;
-
-    drawSeaShell(nextX, nextY, newLength, newAngle, level-1);
-
+    drawSeaShell(nextX, nextY, newLength, newAngle, level - 1);
 }

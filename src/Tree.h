@@ -13,4 +13,20 @@ public:
     void drawTree(float x, float y, int n, float length, float rad);
 
     virtual void draw();
+    vector<ofColor> treeColors{
+        ofColor::white,
+        ofColor::red,
+        ofColor::orangeRed,
+        ofColor::orange,
+        ofColor::yellow,
+        ofColor::yellowGreen,
+        ofColor::greenYellow,
+        ofColor::green,
+        ofColor::lightSeaGreen,
+        ofColor::blue,
+        ofColor::indigo,
+        ofColor::darkBlue,
+        ofColor::indigo,
+        ofColor::violet,
+        ofColor::purple};
 };

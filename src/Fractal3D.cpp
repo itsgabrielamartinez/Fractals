@@ -47,10 +47,11 @@ void Fractal3D::draw(map<string, float> drawConfig)
     cam->begin();
     ofEnableDepthTest();
 
+    ofSetColor(color3D[this->getLevel()]);
     mesh.drawFaces();
     ofSetColor(0);
     mesh.drawWireframe();
-    ofSetColor(255);
+    ofSetColor(color3D[this->getLevel()]);
     ofNoFill();
     ofDrawPlane(0, 0, 0.3, 800, 800);
     ofSetColor(255);

@@ -21,7 +21,10 @@ void Sierpinski::drawSierpinski(float x, float y, float size, int n)
 
     ofDrawTriangle(a, b, c);
 
+    ofSetColor(ofColor::purple);
     drawSierpinski(x, y, size / 2, n - 1);
+    ofSetColor(ofColor::hotPink);
     drawSierpinski((a.x + b.x) / 2, (a.y + b.y) / 2, size / 2, n - 1);
+    ofSetColor(ofColor::white);
     drawSierpinski((c.x + a.x) / 2, (c.y + a.y) / 2, size / 2, n - 1);
 }

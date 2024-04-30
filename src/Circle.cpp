@@ -12,7 +12,11 @@ void Circle::draw()
 void Circle::drawCircle(float x, float y, float r, int n)
 {
     if (n == 0)
+    {
         return;
+    }
+
+    ofSetColor(circleColors[n - 1]);
 
     int delta = r * 0.35;
     ofDrawCircle(x, y, r); // dibuja el circulo grande
