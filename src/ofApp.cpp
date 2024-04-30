@@ -138,9 +138,6 @@ void ofApp::draw()
     }
 
     ofSetColor(ofColor::white);
-
-    ofDrawBitmapString(to_string(mouseX), 10, 10);
-    ofDrawBitmapString(to_string(mouseY), 90, 10);
     text.drawString(fractals[index]->getName(), 25, 60);
 
     if (debugging)
