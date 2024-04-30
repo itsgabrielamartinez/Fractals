@@ -18,7 +18,14 @@ void Barnsley::drawBarnsley(float x, float y, float n)
     float py = ofMap(y, 0, 9.9983, ofGetHeight(), 0);
 
     ofFill();
-    ofSetColor(ofColor::green);
+    vector<ofColor> fernColors{
+        ofColor::green,
+        ofColor::blue,
+        ofColor::purple,
+        ofColor::red,
+        ofColor::orange,
+    };
+    ofSetColor(fernColors[this->getLevel() % fernColors.size()]);
     ofDrawCircle(px, py, 0.6);
     ofSetColor(ofColor::white);
 

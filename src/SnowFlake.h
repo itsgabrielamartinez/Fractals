@@ -34,6 +34,4 @@ public:
     glm::vec2 getE();
 
     int snowflakeLevel = 1; // (1-6)
-    vector<ofColor> snowflakeColors{ofColor::royalBlue, ofColor::darkBlue, ofColor::blue,
-                                    ofColor::turquoise, ofColor::skyBlue, ofColor::lightBlue, ofColor::white};
 };

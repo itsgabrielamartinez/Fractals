@@ -28,7 +28,7 @@ public:
     ofTrueTypeFont text;
     ofTrueTypeFont dataText;
 
-    vector<ofColor> color3D{ofColor::red, ofColor::orange, ofColor::yellow, ofColor::yellowGreen,
+    vector<ofColor> color3D{ofColor::white, ofColor::red, ofColor::orange, ofColor::yellow, ofColor::yellowGreen,
                             ofColor::green, ofColor::lightSeaGreen, ofColor::blue, ofColor::indigo,
-                            ofColor::violet, ofColor::white};
+                            ofColor::violet};
 };

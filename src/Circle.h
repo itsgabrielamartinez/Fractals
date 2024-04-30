@@ -13,4 +13,5 @@ public:
     void drawCircle(float x, float y, float r, int n);
 
     virtual void draw();
+    vector<ofColor> circleColors{ofColor::white, ofColor::red, ofColor::orange, ofColor::yellow, ofColor::purple};
 };

@@ -40,7 +40,7 @@ public:
   int fernLevel = 5;                 // (5-50)
   SnowFlake snowflake = SnowFlake(); // (1-6)
   int level3d = 1;                   // (1-9)
-  int shellLevel = 1;               // (1-51)
+  int shellLevel = 1;                // (1-51)
 
   int timer = 0;
 
