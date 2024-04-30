@@ -29,20 +29,52 @@ void ofApp::update()
     fractals[5]->setLevel(level3d);
     fractals[6]->setLevel(shellLevel);
 
-    if (animation && going_up){
+    if (animation){
         timer +=1;
-        keyPressed(OF_KEY_RIGHT);
-        if (fractals[0]->getLevel() == 5){
-            going_up = false;
-            going_down = true;
+        if (going_up){ //INCREASES ANIMATION
+            keyPressed(OF_KEY_RIGHT);
+            if (circleLevel == 5){
+                going_up = false;
+                going_down = true;
+            }
+            if (treeLevel == 15){
+                going_up = false;
+                going_down = true;
+            }
+            // if (triangleLevel == 10){
+            //     going_up = false;
+            //     going_down = true;
+            // }
+            // if (fernLevel == 50){
+            //     going_up = false;
+            //     going_down = true;
+            // }
+            // if (snowflake.snowflakeLevel == 6){
+            //     going_up = false;
+            //     going_down = true;
+            // }
+            // if (level3d == 9){
+            //     going_up = false;
+            //     going_down = true;
+            // }
+            // if (shellLevel == 51){
+            //     going_up = false;
+            //     going_down = true;
+            // }
         }
-    }
-    else if (animation && going_down){
-        timer +=1;
-        keyPressed(OF_KEY_LEFT);
-        if (fractals[0]->getLevel() == 1){
-            going_up = true;
-            going_down = false;
+
+        else if (going_down){ //DECREASES ANIMATION
+            if (timer % 30 == 0){
+                keyPressed(OF_KEY_LEFT);
+            }
+            if (fractals[index]->getLevel() == 1){
+                going_up = true;
+                going_down = false;
+            }
+            // if (treeLevel == 1){
+            //     going_up = true; 
+            //     going_down = false; 
+            // }
         }
     }
 }
@@ -51,8 +83,6 @@ void ofApp::update()
 void ofApp::draw()
 {
     ofBackgroundGradient(ofColor(65), ofColor(0), OF_GRADIENT_BAR);
-    ofDrawBitmapString(to_string(mouseX), 10, 10);
-    ofDrawBitmapString(to_string(mouseY), 90, 10);
     text.drawString(fractals[index]->getName(), 25, 60);
 
     ofNoFill();
@@ -123,13 +153,15 @@ void ofApp::keyPressed(int key)
         timer = 0;
         animation = !animation;
         going_up = true;
-        fractals[0]->setLevel(circleLevel);
-        fractals[1]->setLevel(treeLevel);
-        fractals[2]->setLevel(triangleLevel);
-        fractals[3]->setLevel(fernLevel);
-        fractals[4]->setLevel(snowflake.snowflakeLevel);
-        fractals[5]->setLevel(level3d);
-        fractals[6]->setLevel(shellLevel);
+        circleLevel = 1;
+        treeLevel = 1;
+        // fractals[0]->setLevel(1);
+        // fractals[1]->setLevel(1);
+        // fractals[2]->setLevel(1);
+        // fractals[3]->setLevel(1);
+        // fractals[4]->setLevel(1);
+        // fractals[5]->setLevel(1);
+        // fractals[6]->setLevel(1);
     }
 
     if (key == 'd') // turns on the debugging info
@@ -150,7 +182,7 @@ void ofApp::keyPressed(int key)
         switch (mode)
         {
         case '0':
-            if (timer % 60 == 0){
+            if (timer % 30 == 0){
                 circleLevel -= 1;
             }
             if (circleLevel <= 1)
@@ -159,7 +191,9 @@ void ofApp::keyPressed(int key)
             }
             break;
         case '1':
-            treeLevel -= 1;
+            if (timer % 30 == 0){
+                treeLevel -= 1;
+            }
             if (treeLevel <= 1)
             {
                 treeLevel = 1;
