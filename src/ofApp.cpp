@@ -45,10 +45,10 @@ void ofApp::update()
                 going_up = false;
                 going_down = true;
             }
-            // if (fernLevel == 50){
-            //     going_up = false;
-            //     going_down = true;
-            // }
+            if (fernLevel == 50){
+                going_up = false;
+                going_down = true;
+            }
             if (snowflake.snowflakeLevel == 6){
                 going_up = false;
                 going_down = true;
@@ -67,7 +67,11 @@ void ofApp::update()
             if (timer % 15 == 0){
                 keyPressed(OF_KEY_LEFT);
             }
-            if (fractals[index]->getLevel() == 1){
+            if (fractals[index]->getLevel() == 1 && mode != '3'){
+                going_up = true;
+                going_down = false;
+            }
+            else if (fractals[index]->getLevel() == 5 && mode == '3'){
                 going_up = true;
                 going_down = false;
             }
@@ -152,6 +156,7 @@ void ofApp::keyPressed(int key)
         circleLevel = 1;
         treeLevel = 1;
         triangleLevel = 1;
+        fernLevel = 5;
         snowflake.snowflakeLevel = 1;
         level3d = 1;
         shellLevel = 1;
@@ -202,7 +207,9 @@ void ofApp::keyPressed(int key)
             }
             break;
         case '3':
-            fernLevel -= 5;
+            if (timer % 15 == 0){
+                fernLevel -= 5;
+            }
             if (fernLevel <= 5)
             {
                 fernLevel = 5;
@@ -271,7 +278,7 @@ void ofApp::keyPressed(int key)
             }
             break;
         case '3':
-            if (timer % 15 == 0){ 
+            if (timer % 30 == 0){ 
                 fernLevel += 5; //Barnsley
             }
             if (fernLevel >= 50)
