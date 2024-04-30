@@ -10,4 +10,18 @@ public:
     void drawBarnsley(float x, float y, float n);
 
     virtual void draw();
+
+    vector<ofColor> fernColors{
+        ofColor::white,
+        ofColor::red,
+        ofColor::orange,
+        ofColor::yellow,
+        ofColor::yellowGreen,
+        ofColor::limeGreen,
+        ofColor::green,
+        ofColor::turquoise,
+        ofColor::cyan,
+        ofColor::skyBlue,
+        ofColor::blue,
+    };
 };
