@@ -15,7 +15,7 @@ private:
 
 public:
     NewFractal(string name, int level) : AbstractFractal(name, level) {}
-    void drawSeaShell(double x, double y, double initialLength, double initialAngle, int level);
+    void drawSeaShell(double x, double y, double initialLength, double initialAngle, int level, ofColor color);
 
     virtual void draw();
 
