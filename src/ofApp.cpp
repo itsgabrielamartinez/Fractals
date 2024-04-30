@@ -41,40 +41,36 @@ void ofApp::update()
                 going_up = false;
                 going_down = true;
             }
-            // if (triangleLevel == 10){
-            //     going_up = false;
-            //     going_down = true;
-            // }
+            if (triangleLevel == 10){
+                going_up = false;
+                going_down = true;
+            }
             // if (fernLevel == 50){
             //     going_up = false;
             //     going_down = true;
             // }
-            // if (snowflake.snowflakeLevel == 6){
-            //     going_up = false;
-            //     going_down = true;
-            // }
-            // if (level3d == 9){
-            //     going_up = false;
-            //     going_down = true;
-            // }
-            // if (shellLevel == 51){
-            //     going_up = false;
-            //     going_down = true;
-            // }
+            if (snowflake.snowflakeLevel == 6){
+                going_up = false;
+                going_down = true;
+            }
+            if (level3d == 9){
+                going_up = false;
+                going_down = true;
+            }
+            if (shellLevel == 51){
+                going_up = false;
+                going_down = true;
+            }
         }
 
         else if (going_down){ //DECREASES ANIMATION
-            if (timer % 30 == 0){
+            if (timer % 15 == 0){
                 keyPressed(OF_KEY_LEFT);
             }
             if (fractals[index]->getLevel() == 1){
                 going_up = true;
                 going_down = false;
             }
-            // if (treeLevel == 1){
-            //     going_up = true; 
-            //     going_down = false; 
-            // }
         }
     }
 }
@@ -155,13 +151,10 @@ void ofApp::keyPressed(int key)
         going_up = true;
         circleLevel = 1;
         treeLevel = 1;
-        // fractals[0]->setLevel(1);
-        // fractals[1]->setLevel(1);
-        // fractals[2]->setLevel(1);
-        // fractals[3]->setLevel(1);
-        // fractals[4]->setLevel(1);
-        // fractals[5]->setLevel(1);
-        // fractals[6]->setLevel(1);
+        triangleLevel = 1;
+        snowflake.snowflakeLevel = 1;
+        level3d = 1;
+        shellLevel = 1;
     }
 
     if (key == 'd') // turns on the debugging info
@@ -182,7 +175,7 @@ void ofApp::keyPressed(int key)
         switch (mode)
         {
         case '0':
-            if (timer % 30 == 0){
+            if (timer % 15 == 0){
                 circleLevel -= 1;
             }
             if (circleLevel <= 1)
@@ -191,7 +184,7 @@ void ofApp::keyPressed(int key)
             }
             break;
         case '1':
-            if (timer % 30 == 0){
+            if (timer % 15 == 0){
                 treeLevel -= 1;
             }
             if (treeLevel <= 1)
@@ -200,7 +193,9 @@ void ofApp::keyPressed(int key)
             }
             break;
         case '2':
-            triangleLevel -= 1;
+            if (timer % 15 == 0){
+                triangleLevel -= 1;
+            }
             if (triangleLevel <= 1)
             {
                 triangleLevel = 1;
@@ -214,21 +209,27 @@ void ofApp::keyPressed(int key)
             }
             break;
         case '4':
-            snowflake.snowflakeLevel -= 1;
+            if (timer % 15 == 0){
+                snowflake.snowflakeLevel -= 1;            
+            }
             if (snowflake.snowflakeLevel <= 1)
             {
                 snowflake.snowflakeLevel = 1;
             }
             break;
         case '5':
-            level3d -= 1;
+            if (timer % 15 == 0){
+                level3d -= 1;          
+            }
             if (level3d <= 1)
             {
                 level3d = 1;
             }
             break;
         case '6':
-            shellLevel-=1;
+            if (timer % 15 == 0){
+                shellLevel-=1;         
+            }
             if (shellLevel <= 1)
             {
                 shellLevel = 1;
@@ -243,7 +244,7 @@ void ofApp::keyPressed(int key)
         switch (mode)
         {
         case '0':
-            if (timer % 30 == 0){
+            if (timer % 15 == 0){ //circle
                 circleLevel += 1;
             }
             if (circleLevel >= 5)
@@ -252,42 +253,54 @@ void ofApp::keyPressed(int key)
             }
             break;
         case '1':
-            treeLevel += 1;
+            if (timer % 15 == 0){ //tree
+                treeLevel += 1;
+            }
             if (treeLevel >= 15)
             {
                 treeLevel = 15;
             }
             break;
         case '2':
-            triangleLevel += 1;
+            if (timer % 15 == 0){ //triangle
+                triangleLevel += 1;
+            }
             if (triangleLevel >= 10)
             {
                 triangleLevel = 10;
             }
             break;
         case '3':
-            fernLevel += 5;
-            if (fernLevel >= 49)
+            if (timer % 15 == 0){ 
+                fernLevel += 5; //Barnsley
+            }
+            if (fernLevel >= 50)
             {
-                fernLevel = 49;
+                fernLevel = 50;
             }
             break;
         case '4':
-            snowflake.snowflakeLevel += 1;
+            if (timer % 15 == 0){
+                snowflake.snowflakeLevel += 1;            
+            }
             if (snowflake.snowflakeLevel >= 6)
             {
                 snowflake.snowflakeLevel = 6;
             }
             break;
         case '5':
-            level3d += 1;
+            if (timer % 15 == 0){
+                level3d += 1; //3d          
+            }
             if (level3d >= 9)
             {
                 level3d = 9;
             }
             break;
         case '6':
-            shellLevel+=1;
+            if (timer % 15 == 0){
+                shellLevel +=2;         
+            }
             if (shellLevel >= 51)
             {
                 shellLevel = 51;
